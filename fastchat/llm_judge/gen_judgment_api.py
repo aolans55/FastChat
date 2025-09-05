@@ -10,7 +10,7 @@ import json
 import numpy as np
 from tqdm import tqdm
 
-from fastchat.llm_judge.common import OPENAI_MODEL_LIST
+from fastchat.llm_judge import common
 
 from fastchat.llm_judge.common import (
     load_questions,
@@ -230,8 +230,8 @@ if __name__ == "__main__":
     if args.api_key:
         openai.api_key = args.api_key
     
-    if args.judge_model not in OPENAI_MODEL_LIST:
-        OPENAI_MODEL_LIST.append(args.judge_model)
+    if args.judge_model not in common.OPENAI_MODEL_LIST:
+        common.OPENAI_MODEL_LIST = common.OPENAI_MODEL_LIST + (args.judge_model,)
 
     question_file = f"data/{args.bench_name}/question.jsonl"
     answer_dir = f"data/{args.bench_name}/model_answer"
